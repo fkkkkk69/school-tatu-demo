@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nina Kin — Tattoo School</title>
+  <meta name="description" content="Мрачный пыльный сайт школы тату: курсы, проекты, отзывы, подписка и соцсети." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Marck+Script&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060607;
+      --bg-2: #0d0d0e;
+      --panel: rgba(12, 12, 13, 0.84);
+      --text: #ece7e0;
+      --muted: #a29d97;
+      --beige: #d2c2a7;
+      --beige-2: #b49f82;
+      --line: rgba(255,255,255,0.08);
+      --line-2: rgba(210,194,167,0.18);
+      --shadow: 0 28px 90px rgba(0,0,0,0.72);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,0.07), transparent 14%),
+        radial-gradient(circle at 15% 15%, rgba(255,255,255,0.03), transparent 18%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.02), transparent 16%),
+        linear-gradient(180deg, #060607 0%, #0a0a0b 45%, #050506 100%);
+      overflow-x: hidden;
+      position: relative;
+      opacity: 0;
+      animation: pageIn 0.9s ease forwards;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.08;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 34px 34px;
+      animation: grainMove 44s linear infinite;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.015;
+      background:
+        radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.9) 100%),
+        url("https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      filter: grayscale(100%) contrast(140%) brightness(0.38) saturate(0%);
+      animation: haze 16s ease-in-out infinite;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.065;
+      mix-blend-mode: screen;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.98' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.95'/%3E%3C/svg%3E"),
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.05) 0 0.6px, transparent 0.7px),
+        radial-gradient(circle at 70% 40%, rgba(255,255,255,0.04) 0 0.7px, transparent 0.8px),
+        radial-gradient(circle at 40% 80%, rgba(255,255,255,0.035) 0 0.55px, transparent 0.65px);
+      background-size: 170px 170px, 22px 22px, 24px 24px, 26px 26px;
+      animation: noiseDrift 0.9s steps(2) infinite;
+    }
+
+    .topbar {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      z-index: 5;
+      color: var(--text);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-family: Cinzel, Georgia, serif;
+      opacity: 0;
+      transform: translateY(-8px);
+      animation: topbarIn 0.9s ease 0.15s forwards;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0.92;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(210,194,167,0.3);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: var(--beige);
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu .bars {
+      width: 24px;
+      height: 12px;
+      position: relative;
+    }
+    .menu .bars::before,
+    .menu .bars::after,
+    .menu .bars span {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(255,255,255,0.78);
+    }
+    .menu .bars::before { top: 0; }
+    .menu .bars span { top: 5px; }
+    .menu .bars::after { bottom: 0; }
+
+    .hero {
+      height: 100vh;
+      min-height: 820px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.72), rgba(0,0,0,0.88) 58%, rgba(0,0,0,0.98) 100%),
+        url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1700&q=80") center top / cover no-repeat;
+      filter: grayscale(100%) contrast(118%) brightness(0.34) saturate(0%);
+      transform: scale(1.02);
+      animation: photoFloat 18s ease-in-out infinite;
+      opacity: 0;
+      animation-name: photoFloat, revealHero;
+      animation-duration: 18s, 1.2s;
+      animation-timing-function: ease-in-out, ease;
+      animation-iteration-count: infinite, 1;
+      animation-fill-mode: none, forwards;
+    }
+
+    .hero-photo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255,255,255,0.01), transparent 18%),
+        radial-gradient(circle at 50% 55%, transparent 0%, rgba(0,0,0,0.7) 42%, rgba(0,0,0,0.99) 100%);
+      mix-blend-mode: multiply;
+    }
+
+    .hero-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0.01;
+      animation: grainMove 34s linear infinite;
+    }
+
+    .hero-glow {
+      position: absolute;
+      inset: auto 10% 14% 10%;
+      height: 180px;
+      background: radial-gradient(circle, rgba(210,194,167,0.12), transparent 66%);
+      filter: blur(28px);
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .side-socials {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      color: rgba(255,255,255,0.8);
+      font-family: Cinzel, Georgia, serif;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+
+    .side-socials a {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.85);
+      border-radius: 4px;
+      background: rgba(0,0,0,0.22);
+      backdrop-filter: blur(6px);
+      transition: 0.25s ease;
+    }
+    .side-socials a:hover { transform: translateX(-2px); border-color: rgba(255,255,255,0.35); }
+    .side-socials .label { opacity: 0.7; writing-mode: vertical-rl; transform: rotate(180deg); }
+
+    .hero-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 5;
+      padding: 22px 0 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.5));
+      opacity: 0;
+      transform: translateY(20px);
+      animation: bottomIn 0.9s ease 0.2s forwards;
+    }
+
+    .hero-copy {
+      max-width: 540px;
+    }
+
+    .hero-copy .kicker {
+      font-family: "Marck Script", cursive;
+      letter-spacing: 0.06em;
+      text-transform: none;
+      font-size: 18px;
+      color: var(--beige);
+      margin-bottom: 8px;
+      transform: rotate(-2deg);
+    }
+
+    .hero-copy h1 {
+      margin: 0;
+      font-family: Cinzel, Georgia, serif;
+      text-transform: uppercase;
+      font-size: clamp(28px, 4vw, 58px);
+      line-height: 0.95;
+      letter-spacing: 0.09em;
+      color: #f2ede6;
+    }
+
+    .hero-copy p {
+      margin: 16px 0 0;
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 460px;
+    }
+
+    .scroll-hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: Cinzel, Georgia, serif;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-size: 10px;
+      color: rgba(255,255,255,0.72);
+      min-width: 80px;
+    }
+
+    .scroll-hint .line {
+      width: 1px;
+      height: 58px;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,0.45), transparent);
+      animation: scrollLine 2.8s ease-in-out infinite;
+    }
+
+    .content {
+      padding: 0 0 80px;
+      margin-top: 0;
+    }
+
+    .section {
+      padding: 44px 0 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin: 0 0 18px;
+    }
+
+    .section-head .eyebrow {
+      font-family: "Marck Script", cursive;
+      text-transform: none;
+      letter-spacing: 0.04em;
+      font-size: 24px;
+      color: var(--beige);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: Cinzel, Georgia, serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: clamp(28px, 3vw, 44px);
+      font-weight: 500;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 600px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 18px;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .intro-card,
+    .card,
+    .project-card,
+    .social-card,
+    .review-card {
+      background: linear-gradient(180deg, rgba(16,16,17,0.92), rgba(8,8,9,0.98));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(18px);
+      filter: blur(4px);
+      animation: revealUp 0.95s ease forwards;
+    }
+
+    .intro-card { padding: 28px; min-height: 100%; }
+
+    .intro-card h3 {
+      margin: 0;
+      font-family: Cinzel, Georgia, serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 20px;
+    }
+
+    .intro-card p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 18px;
+      margin: 14px 0 0;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .meta {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(210,194,167,0.14);
+      min-height: 96px;
+    }
+
+    .meta b {
+      display: block;
+      font-family: Cinzel, Georgia, serif;
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      color: var(--beige);
+    }
+
+    .courses-grid,
+    .projects-grid,
+    .social-grid,
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card,
+    .project-card,
+    .social-card,
+    .review-card {
+      padding: 24px;
+      min-height: 230px;
+    }
+
+    .card::before,
+    .project-card::before,
+    .social-card::before,
+    .review-card::before,
+    .intro-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(210,194,167,0.06), transparent 14%),
+        radial-gradient(circle at 82% 28%, rgba(255,255,255,0.03), transparent 16%),
+        radial-gradient(circle at 50% 85%, rgba(0,0,0,0.34), transparent 30%);
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    .card h3,
+    .project-card h3,
+    .social-card h3,
+    .review-card h3 {
+      margin: 0 0 10px;
+      font-family: Cinzel, Georgia, serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 20px;
+    }
+
+    .card p,
+    .project-card p,
+    .social-card p,
+    .review-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 17px;
+    }
+
+    .accent-line {
+      width: 72px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--beige), transparent);
+      margin: 0 0 18px;
+    }
+
+    .price {
+      margin-top: 16px;
+      font-family: Cinzel, Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--beige);
+    }
+
+    .project-card { min-height: 190px; }
+
+    .social-card { text-align: center; min-height: 190px; }
+
+    .social-ico {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(210,194,167,0.18);
+      display: grid;
+      place-items: center;
+      font-family: Cinzel, Georgia, serif;
+      letter-spacing: 0.04em;
+      color: var(--beige);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .quote-mark {
+      font-family: "Marck Script", cursive;
+      color: var(--beige);
+      font-size: 42px;
+      line-height: 1;
+      margin-bottom: 10px;
+      opacity: 0.9;
+    }
+
+    .review-author {
+      margin-top: 14px;
+      color: var(--beige);
+      font-family: Cinzel, Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      margin: 34px 0 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+      position: relative;
+    }
+
+    .divider::after {
+      content: "✦";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: rgba(210,194,167,0.42);
+      font-size: 14px;
+      background: #080809;
+      padding: 0 10px;
+    }
+
+    .audience-grid,
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .audience-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .audience-card {
+      padding: 22px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(16,16,17,0.92), rgba(8,8,9,0.98));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(18px);
+      filter: blur(4px);
+      animation: revealUp 0.95s ease forwards;
+    }
+
+    .audience-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(210,194,167,0.05), transparent 14%),
+        radial-gradient(circle at 82% 28%, rgba(255,255,255,0.03), transparent 16%);
+      pointer-events: none;
+    }
+
+    .audience-card h3,
+    .step-card h3 {
+      margin: 0 0 10px;
+      font-family: Cinzel, Georgia, serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 20px;
+    }
+
+    .audience-card p,
+    .step-card p,
+    .cta-banner p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 17px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(210,194,167,0.14);
+      color: var(--beige);
+      background: rgba(255,255,255,0.02);
+      font-family: Cinzel, Georgia, serif;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .step-card {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 16px;
+      align-items: start;
+      opacity: 0;
+      transform: translateY(18px);
+      filter: blur(4px);
+      animation: revealUp 0.95s ease forwards;
+    }
+
+    .step-num {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 1px solid rgba(210,194,167,0.18);
+      display: grid;
+      place-items: center;
+      font-family: Cinzel, Georgia, serif;
+      color: var(--beige);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .cta-banner {
+      margin-top: 18px;
+      padding: 26px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(210,194,167,0.09), rgba(255,255,255,0.02));
+      border: 1px solid rgba(210,194,167,0.16);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.1fr auto;
+      gap: 18px;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(18px);
+      filter: blur(4px);
+      animation: revealUp 0.95s ease forwards;
+    }
+
+    .cta-banner h3 {
+      margin: 0 0 10px;
+      font-family: Cinzel, Georgia, serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 22px;
+      color: #f2ede6;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: end;
+    }
+
+    .cta-actions .btn {
+      white-space: nowrap;
+    }
+
+    .audience-grid,
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .audience-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .audience-card {
+      padding: 22px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(16,16,17,0.92), rgba(8,8,9,0.98));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(18px);
+      filter: blur(4px);
+      animation: revealUp 0.95s ease forwards;
+    }
+
+    .audience-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(210,194,167,0.05), transparent 14%),
+        radial-gradient(circle at 82% 28%, rgba(255,255,255,0.03), transparent 16%);
+      pointer-events: none;
+    }
+
+    .audience-card h3,
+    .step-card h3 {
+      margin: 0 0 10px;
+      font-family: Cinzel, Georgia, serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 20px;
+    }
+
+    .audience-card p,
+    .step-card p,
+    .cta-banner p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 17px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(210,194,167,0.14);
+      color: var(--beige);
+      background: rgba(255,255,255,0.02);
+      font-family: Cinzel, Georgia, serif;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .step-card {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 16px;
+      align-items: start;
+      opacity: 0;
+      transform: translateY(18px);
+      filter: blur(4px);
+      animation: revealUp 0.95s ease forwards;
+    }
+
+    .step-num {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 1px solid rgba(210,194,167,0.18);
+      display: grid;
+      place-items: center;
+      font-family: Cinzel, Georgia, serif;
+      color: var(--beige);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .cta-banner {
+      margin-top: 18px;
+      padding: 26px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(210,194,167,0.09), rgba(255,255,255,0.02));
+      border: 1px solid rgba(210,194,167,0.16);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.1fr auto;
+      gap: 18px;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(18px);
+      filter: blur(4px);
+      animation: revealUp 0.95s ease forwards;
+    }
+
+    .cta-banner h3 {
+      margin: 0 0 10px;
+      font-family: Cinzel, Georgia, serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 22px;
+      color: #f2ede6;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: end;
+    }
+
+    .cta-actions .btn {
+      white-space: nowrap;
+    }
+
+    .footer {
+      padding: 28px 0 42px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 52px;
+    }
+
+    .small { font-size: 13px; letter-spacing: 0.04em; }
+
+    @keyframes grainMove {
+      from { transform: translate3d(0,0,0); }
+      to { transform: translate3d(-20px, 16px, 0); }
+    }
+
+    @keyframes haze {
+      0%, 100% { opacity: 0.02; }
+      50% { opacity: 0.05; }
+    }
+
+    @keyframes noiseDrift {
+      0% { transform: translate(0,0); }
+      25% { transform: translate(-0.4%, 0.3%); }
+      50% { transform: translate(0.3%, -0.4%); }
+      75% { transform: translate(0.5%, 0.2%); }
+      100% { transform: translate(0,0); }
+    }
+
+    @keyframes photoFloat {
+      0%, 100% { transform: scale(1.02) translateY(0); }
+      50% { transform: scale(1.04) translateY(-6px); }
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { opacity: 0.45; transform: scaleY(1); }
+      50% { opacity: 0.9; transform: scaleY(0.8); }
+    }
+
+    @keyframes revealUp {
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    @keyframes pageIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes topbarIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bottomIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes revealHero {
+      to { opacity: 1; }
+    }
+
+    .reveal { animation-delay: var(--delay, 0s); }
+
+    @media (max-width: 1024px) {
+      .hero { min-height: 760px; }
+      .intro-grid,
+      .courses-grid,
+      .projects-grid,
+      .social-grid,
+      .reviews-grid,
+      .meta-row {
+        grid-template-columns: 1fr;
+      }
+      .hero-copy { max-width: 100%; }
+      .hero-bottom { flex-direction: column; align-items: start; }
+      .side-socials { right: 10px; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 18px, 1280px); }
+      .topbar { padding-top: 16px; }
+      .hero { min-height: 700px; }
+      .hero-copy h1 { font-size: 30px; }
+      .hero-copy p, .section-head p, .card p, .project-card p, .social-card p, .intro-card p, .review-card p { font-size: 16px; }
+      .side-socials { display: none; }
+      .hero-bottom { padding-bottom: 18px; }
+      .card, .project-card, .social-card, .intro-card, .review-card { padding: 18px; }
+      .section-head .eyebrow { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">✳</div>
+        <div>NINA KIN TATTOO SCHOOL</div>
+      </div>
+      <div class="menu">
+        <div>Меню</div>
+        <div class="bars"><span></span></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Главный экран">
+        <div class="hero-photo"></div>
+        <div class="hero-glow"></div>
+        <div class="side-socials" aria-label="Соцсети">
+          <div class="label">TG</div>
+          <a href="https://t.me/" target="_blank" rel="noreferrer">✈</a>
+          <div class="label">VK</div>
+          <a href="https://vk.com/" target="_blank" rel="noreferrer">VK</a>
+          <div class="label">IG</div>
+          <a href="https://instagram.com/" target="_blank" rel="noreferrer">◎</a>
+        </div>
+        <div class="hero-bottom wrap">
+          <div class="hero-copy">
+            <div class="kicker">Меня зовут</div>
+            <h1>Нина Кин</h1>
+            <p>Школа, студия и музей татуировки. Серый, пыльный и мрачный визуал, где курс звучит как ритуал, а каждый блок — как часть древнего архива.</p>
+          </div>
+          <div class="scroll-hint">
+            <div class="line"></div>
+            <div>Scroll</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content">
+        <div class="section">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Обучение</div>
+              <h2>Подписка на курсы</h2>
+            </div>
+            <p>Обучение продаётся как подписка: выбери формат на месяц, два месяца или год и получи доступ к материалам, разбору и закрытым урокам.</p>
+          </div>
+          <div class="intro-grid">
+            <div class="intro-card reveal" style="--delay: 0.05s;">
+              <h3>Формат подписки</h3>
+              <p>Плавный вход в обучение без перегруза. Ученик выбирает срок доступа и получает программу в удобном ритме.</p>
+              <div class="divider"></div>
+              <div class="meta-row">
+                <div class="meta"><b>01</b><span class="small">1 месяц</span></div>
+                <div class="meta"><b>02</b><span class="small">полгода</span></div>
+                <div class="meta"><b>03</b><span class="small">1 год</span></div>
+              </div>
+            </div>
+            <div class="courses-grid">
+              <article class="card reveal" style="--delay: 0.08s;">
+                <div class="accent-line"></div>
+                <h3>1 месяц</h3>
+                <p>Короткий доступ для старта: базовые уроки, закрытый контент и вход в атмосферу школы.</p>
+                <div class="price">14 900 ₽ / месяц</div>
+              </article>
+              <article class="card reveal" style="--delay: 0.12s;">
+                <div class="accent-line"></div>
+                <h3>полгода</h3>
+                <p>Оптимальный формат для регулярной практики, обратной связи и более уверенного прогресса.</p>
+                <div class="price">59 900 ₽ / 6 месяцев</div>
+              </article>
+              <article class="card reveal" style="--delay: 0.16s;">
+                <div class="accent-line"></div>
+                <h3>1 год</h3>
+                <p>Полный доступ к обучению на год: все материалы, обновления, разборы и развитие в системе.</p>
+                <div class="price">89 900 ₽ / год</div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Мои проекты</div>
+              <h2>Проекты</h2>
+            </div>
+            <p>Три направления одного бренда: музей, школа и студия. Их можно превратить в отдельные страницы.</p>
+          </div>
+          <div class="projects-grid">
+            <article class="project-card reveal" style="--delay: 0.05s;">
+              <div class="accent-line"></div>
+              <h3>Музей тату</h3>
+              <p>Архив искусства на коже, истории символов и визуальное наследие.</p>
+            </article>
+            <article class="project-card reveal" style="--delay: 0.1s;">
+              <div class="accent-line"></div>
+              <h3>Школа</h3>
+              <p>Обучение татуировке на новом уровне: от базы до авторского почерка.</p>
+            </article>
+            <article class="project-card reveal" style="--delay: 0.15s;">
+              <div class="accent-line"></div>
+              <h3>Студия</h3>
+              <p>Пространство для создания работ, съёмок и тёмной эстетики бренда.</p>
+            </article>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Смысл</div>
+              <h2>Философия</h2>
+            </div>
+            <p>Сайт должен не только продавать, но и объяснять, зачем существует школа, во что она верит и какой след оставляет.</p>
+          </div>
+          <div class="intro-grid">
+            <div class="intro-card reveal" style="--delay: 0.05s;">
+              <div class="kicker" style="margin-bottom: 10px;">Суть бренда</div>
+              <h3 style="margin-bottom: 14px;">Татуировка как память, а не как декор</h3>
+              <p>Нина Кин строит школу вокруг идеи, что татуировка — это не просто картинка на коже. Это след, ритуал, выбор и личная история, которую человек носит с собой каждый день.</p>
+              <div class="divider"></div>
+              <p style="margin-top: 18px; color: var(--beige); font-family: 'Marck Script', cursive; font-size: 24px; line-height: 1.2;">
+                «Искусство должно оставаться живым — в руках, в памяти, в коже»
+              </p>
+            </div>
+            <div class="courses-grid">
+              <article class="card reveal" style="--delay: 0.08s;">
+                <div class="accent-line"></div>
+                <h3>Ритуал</h3>
+                <p>Каждый урок собран как последовательность жестов, которые ведут к уверенной практике.</p>
+              </article>
+              <article class="card reveal" style="--delay: 0.12s;">
+                <div class="accent-line"></div>
+                <h3>Память</h3>
+                <p>Тату сохраняет смысл, переживание и личную историю — это не случайный знак, а отпечаток времени.</p>
+              </article>
+              <article class="card reveal" style="--delay: 0.16s;">
+                <div class="accent-line"></div>
+                <h3>Рост</h3>
+                <p>Школа помогает ученику не повторять чужой стиль, а собрать собственный почерк и устойчивую опору.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Для кого</div>
+              <h2>Кому подходит школа</h2>
+            </div>
+            <p>Чтобы смысл читался сразу, важно показать не только что продаётся, но и кому эта система реально нужна.</p>
+          </div>
+          <div class="audience-grid">
+            <article class="audience-card reveal" style="--delay: 0.05s;">
+              <h3>Новичкам</h3>
+              <p>Тем, кто только входит в профессию и хочет начать спокойно, без хаоса и случайных советов из интернета.</p>
+              <div class="tag-row">
+                <span class="tag">С нуля</span>
+                <span class="tag">База</span>
+                <span class="tag">Поддержка</span>
+              </div>
+            </article>
+            <article class="audience-card reveal" style="--delay: 0.1s;">
+              <h3>Практикующим</h3>
+              <p>Тем, у кого уже есть опыт, но нужен стиль, система и более сильная визуальная подача работ.</p>
+              <div class="tag-row">
+                <span class="tag">Почерк</span>
+                <span class="tag">Портфолио</span>
+                <span class="tag">Рост</span>
+              </div>
+            </article>
+            <article class="audience-card reveal" style="--delay: 0.15s;">
+              <h3>Тем, кто ищет смысл</h3>
+              <p>Тем, для кого важна не только техника, но и ощущение пути, среды и сильной художественной идеи.</p>
+              <div class="tag-row">
+                <span class="tag">Смысл</span>
+                <span class="tag">Атмосфера</span>
+                <span class="tag">Идея</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Путь ученика</div>
+              <h2>Как проходит обучение</h2>
+            </div>
+            <p>Здесь можно показать, что у школы есть порядок, ритм и понятная траектория развития.</p>
+          </div>
+          <div class="timeline">
+            <article class="step-card reveal" style="--delay: 0.05s;">
+              <div class="step-num">01</div>
+              <div>
+                <h3>Знакомство и вход</h3>
+                <p>Ученик понимает философию школы, выбирает формат и входит в пространство без спешки и перегруза.</p>
+              </div>
+            </article>
+            <article class="step-card reveal" style="--delay: 0.1s;">
+              <div class="step-num">02</div>
+              <div>
+                <h3>Основа и техника</h3>
+                <p>Строится фундамент: материалы, практика, правила, линии, тени и уверенность в руках.</p>
+              </div>
+            </article>
+            <article class="step-card reveal" style="--delay: 0.15s;">
+              <div class="step-num">03</div>
+              <div>
+                <h3>Стиль и портфолио</h3>
+                <p>Начинает собираться личный визуальный язык, работы становятся узнаваемыми и цельными.</p>
+              </div>
+            </article>
+            <article class="step-card reveal" style="--delay: 0.2s;">
+              <div class="step-num">04</div>
+              <div>
+                <h3>Самостоятельность</h3>
+                <p>Ученик выходит с опорой, системой и пониманием, как продолжать расти дальше самостоятельно.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Отзывы</div>
+              <h2>Что говорят ученики</h2>
+            </div>
+            <p>Отзывы уже подстроены под новую модель обучения по подписке: месяц, полгода и год.</p>
+          </div>
+          <div class="reviews-grid">
+            <article class="review-card reveal" style="--delay: 0.04s;">
+              <div class="quote-mark">“</div>
+              <p>Брал подписку на месяц, чтобы понять формат. Очень удобно: сразу видно структуру, и можно спокойно зайти в обучение без лишнего давления.</p>
+              <div class="review-author">Алина, 1 месяц</div>
+            </article>
+            <article class="review-card reveal" style="--delay: 0.09s;">
+              <div class="quote-mark">“</div>
+              <p>Полгода дали уже совсем другой результат. Появился ритм, регулярная практика и ощущение, что тебя действительно ведут.</p>
+              <div class="review-author">Марина, полгода</div>
+            </article>
+            <article class="review-card reveal" style="--delay: 0.14s;">
+              <div class="quote-mark">“</div>
+              <p>Годовая подписка — это уже не просто доступ к урокам, а полноценная система. Мне нравится, что всё идёт в одной атмосфере и с поддержкой.</p>
+              <div class="review-author">Кирилл, 1 год</div>
+            </article>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Подписка</div>
+              <h2>Закрытый доступ</h2>
+            </div>
+            <p>Подписка может быть в формате клуба, ежемесячной программы или доступа к новым урокам.</p>
+          </div>
+          <div class="courses-grid">
+            <article class="card reveal" style="--delay: 0.05s;">
+              <div class="accent-line"></div>
+              <h3>Свет свечи</h3>
+              <p>Закрытые уроки, новости школы и доступ к обновлениям программы.</p>
+            </article>
+            <article class="card reveal" style="--delay: 0.1s;">
+              <div class="accent-line"></div>
+              <h3>Ритуал мастера</h3>
+              <p>Живые созвоны, разборы домашних работ и личная обратная связь.</p>
+            </article>
+            <article class="card reveal" style="--delay: 0.15s;">
+              <div class="accent-line"></div>
+              <h3>Архив</h3>
+              <p>Библиотека материалов, лекций и закрытых файлов для учеников.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Соцсети</div>
+              <h2>Связь</h2>
+            </div>
+            <p>Кнопки перехода в Telegram, VK и Instagram уже готовы — вставь свои ссылки позже.</p>
+          </div>
+          <div class="social-grid">
+            <a class="social-card reveal" style="--delay: 0.05s;" href="https://t.me/" target="_blank" rel="noreferrer">
+              <div class="social-ico">TG</div>
+              <h3>Telegram</h3>
+              <p>Анонсы, наборы и короткие новости школы.</p>
+            </a>
+            <a class="social-card reveal" style="--delay: 0.1s;" href="https://vk.com/" target="_blank" rel="noreferrer">
+              <div class="social-ico">VK</div>
+              <h3>VK</h3>
+              <p>Сообщество, отзывы и события студии.</p>
+            </a>
+            <a class="social-card reveal" style="--delay: 0.15s;" href="https://instagram.com/" target="_blank" rel="noreferrer">
+              <div class="social-ico">IG</div>
+              <h3>Instagram</h3>
+              <p>Визуальный дневник, работы и атмосфера бренда.</p>
+            </a>
+          </div>
+        </div>
+    
